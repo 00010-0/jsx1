@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>URBAN MASTER | Graffiti 3D Portfolio</title>
+    <title>Nexus Studio | Portafolio Profesional 3D</title>
     <style>
         * {
             margin: 0;
@@ -12,386 +12,226 @@
         }
 
         body {
-            font-family: 'Impact', 'Arial Black', 'Segoe UI', 'Poppins', sans-serif;
-            overflow-x: hidden;
-            background: #000000;
-            cursor: crosshair;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            overflow: hidden;
+            background: #0a0a0a;
         }
 
-        /* Cursor personalizado */
-        .custom-cursor {
+        /* Loader */
+        .loader {
             position: fixed;
-            width: 20px;
-            height: 20px;
-            border: 2px solid #ff3366;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(100, 108, 255, 0.3);
+            border-top-color: #646cff;
             border-radius: 50%;
-            pointer-events: none;
-            z-index: 9999;
-            transition: all 0.1s ease;
-            transform: translate(-50%, -50%);
-            mix-blend-mode: difference;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
         }
 
-        .custom-cursor::before {
-            content: '';
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            border: 1px solid #ff66cc;
-            border-radius: 50%;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            animation: pulse 2s infinite;
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
 
-        @keyframes pulse {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        .loader-text {
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .portfolio-container {
+        /* Main Container */
+        .portfolio {
             position: relative;
             width: 100vw;
             height: 100vh;
             overflow: hidden;
         }
 
-        .three-canvas {
+        canvas {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: 0;
-            filter: brightness(1.1) contrast(1.2);
         }
 
-        /* Navbar estilo graffiti */
-        .navbar {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            right: 20px;
+        /* UI Overlay */
+        .ui-overlay {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1rem 2rem;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(15px);
-            border: 2px solid rgba(255, 51, 102, 0.5);
-            border-radius: 50px;
-            z-index: 1000;
-            animation: glitchSlide 0.8s ease-out;
-            box-shadow: 0 0 30px rgba(255, 51, 102, 0.3);
+            padding: 2rem 4rem;
+            background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: auto;
         }
 
-        @keyframes glitchSlide {
-            0% {
-                transform: translateY(-100%) skewX(10deg);
-                opacity: 0;
-            }
-            100% {
-                transform: translateY(0) skewX(0);
-                opacity: 1;
-            }
-        }
-
-        .nav-logo .logo-text {
-            font-size: 1.8rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff3366, #ff66cc, #ff9966);
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #646cff);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
-            letter-spacing: 2px;
-            animation: textGlitch 3s infinite;
-        }
-
-        @keyframes textGlitch {
-            0%, 100% { transform: skew(0deg, 0deg); }
-            95% { transform: skew(0deg, 0deg); }
-            96% { transform: skew(5deg, 2deg); }
-            97% { transform: skew(-3deg, -1deg); }
-            98% { transform: skew(0deg, 0deg); }
+            letter-spacing: -0.5px;
         }
 
         .nav-links {
             display: flex;
-            gap: 1rem;
+            gap: 3rem;
         }
 
         .nav-link {
-            background: none;
-            border: none;
             color: #fff;
-            font-size: 1.1rem;
-            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            padding: 0.5rem 1.5rem;
-            transition: all 0.3s ease;
+            padding: 0.5rem 0;
             position: relative;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-family: 'Impact', 'Arial Black', sans-serif;
+            transition: color 0.3s ease;
         }
 
-        .nav-link::before {
+        .nav-link::after {
             content: '';
             position: absolute;
-            top: 0;
+            bottom: 0;
             left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(45deg, #ff3366, #ff66cc);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-            z-index: -1;
-            border-radius: 5px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #646cff, #8b5cf6);
+            transition: width 0.3s ease;
         }
 
-        .nav-link:hover::before,
-        .nav-link.active::before {
-            transform: scaleX(1);
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
         }
 
         .nav-link:hover {
-            color: #fff;
-            text-shadow: 0 0 10px rgba(255, 51, 102, 0.5);
+            color: #646cff;
         }
 
-        /* Splash screen */
-        .splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: #000;
-            z-index: 10000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: fadeOut 2s ease-out forwards;
-            pointer-events: none;
-        }
-
-        @keyframes fadeOut {
-            0% { opacity: 1; visibility: visible; }
-            80% { opacity: 1; }
-            100% { opacity: 0; visibility: hidden; }
-        }
-
-        .splash-text {
-            font-size: 4rem;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ff3366, #ff66cc, #ff9966);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: splashGlitch 1.5s infinite;
-        }
-
-        @keyframes splashGlitch {
-            0%, 100% { transform: skew(0deg); opacity: 1; }
-            50% { transform: skew(5deg); opacity: 0.8; text-shadow: -2px 0 #ff3366, 2px 0 #00ff00; }
-        }
-
-        .content-wrapper {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            height: 100%;
+        /* Main Content */
+        .main-content {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 0 4rem;
         }
 
         .section {
-            position: absolute;
-            width: 85%;
-            max-width: 1300px;
+            max-width: 800px;
             opacity: 0;
-            transform: translateY(100px) rotateX(45deg);
-            transition: all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            pointer-events: none;
-            filter: blur(10px);
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            pointer-events: auto;
         }
 
         .section.active {
             opacity: 1;
-            transform: translateY(0) rotateX(0);
-            pointer-events: auto;
-            filter: blur(0);
-            animation: sectionReveal 1s ease-out;
-        }
-
-        @keyframes sectionReveal {
-            0% {
-                opacity: 0;
-                transform: translateY(100px) rotateX(45deg);
-                filter: blur(10px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) rotateX(0);
-                filter: blur(0);
-            }
-        }
-
-        .section-content {
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 3rem;
-            border: 2px solid;
-            border-image: linear-gradient(45deg, #ff3366, #ff66cc, #ff9966) 1;
-            box-shadow: 0 0 50px rgba(255, 51, 102, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .section-content::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #ff3366, #ff66cc, #ff9966);
-            z-index: -1;
-            filter: blur(20px);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .section-content:hover::before {
-            opacity: 0.5;
+            transform: translateY(0);
         }
 
         .section-title {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, #ff3366, #ff66cc, #ff9966);
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff, #646cff, #8b5cf6);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: titleGlitch 2s infinite;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-        }
-
-        @keyframes titleGlitch {
-            0%, 100% { transform: translateX(0); text-shadow: -2px 0 #ff3366, 2px 0 #00ff00; }
-            95% { transform: translateX(0); }
-            96% { transform: translateX(-2px); text-shadow: 2px 0 #ff3366; }
-            97% { transform: translateX(2px); text-shadow: -2px 0 #00ff00; }
-            98% { transform: translateX(0); }
+            letter-spacing: -2px;
+            line-height: 1.1;
         }
 
         .section-subtitle {
-            font-size: 1.8rem;
-            color: #ff66cc;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: slideInRight 0.6s ease-out 0.2s both;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2rem;
+            line-height: 1.6;
         }
 
         .section-text {
-            font-size: 1.2rem;
-            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
             line-height: 1.8;
-            animation: fadeIn 0.6s ease-out 0.4s both;
+            margin-bottom: 2rem;
         }
 
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(100px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Proyectos estilo graffiti */
+        /* Projects Grid */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
             margin-top: 2rem;
         }
 
         .project-card {
-            background: rgba(0, 0, 0, 0.6);
-            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
             padding: 1.5rem;
-            border: 1px solid #ff3366;
-            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
             cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 51, 102, 0.3), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .project-card:hover::before {
-            left: 100%;
         }
 
         .project-card:hover {
-            transform: translateY(-10px) scale(1.05);
-            border-color: #ff66cc;
-            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.4);
+            transform: translateY(-10px);
+            background: rgba(100, 108, 255, 0.1);
+            border-color: rgba(100, 108, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
         }
 
         .project-card h3 {
-            color: #ff3366;
+            color: #fff;
+            font-size: 1.2rem;
             margin-bottom: 0.5rem;
-            font-size: 1.3rem;
-            text-transform: uppercase;
         }
 
         .project-card p {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            line-height: 1.5;
         }
 
-        .project-tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .tag {
-            background: rgba(255, 51, 102, 0.3);
-            padding: 0.2rem 0.5rem;
-            border-radius: 5px;
-            font-size: 0.7rem;
-            color: #ff66cc;
-        }
-
-        /* Contacto estilo street art */
+        /* Contact Form */
         .contact-form {
             display: flex;
             flex-direction: column;
@@ -399,341 +239,264 @@
             margin-top: 2rem;
         }
 
-        .form-input,
-        .form-textarea {
-            background: rgba(0, 0, 0, 0.6);
-            border: 1px solid #ff3366;
-            border-radius: 10px;
+        .form-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            color: #fff;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #646cff;
+            background: rgba(100, 108, 255, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #646cff, #8b5cf6);
+            border: none;
+            border-radius: 12px;
             padding: 1rem;
             color: #fff;
             font-size: 1rem;
-            transition: all 0.3s ease;
-            font-family: monospace;
-        }
-
-        .form-input:focus,
-        .form-textarea:focus {
-            outline: none;
-            border-color: #ff66cc;
-            box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
-            transform: scale(1.02);
-        }
-
-        .submit-btn {
-            background: linear-gradient(45deg, #ff3366, #ff66cc);
-            border: none;
-            border-radius: 10px;
-            padding: 1rem;
-            color: #fff;
-            font-size: 1.1rem;
-            font-weight: bold;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            overflow: hidden;
         }
 
-        .submit-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .submit-btn:hover::before {
-            left: 100%;
-        }
-
-        .submit-btn:hover {
+        .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(255, 51, 102, 0.5);
+            box-shadow: 0 10px 30px rgba(100, 108, 255, 0.3);
         }
 
         /* Footer */
         .footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            padding: 2rem 4rem;
             text-align: center;
-            padding: 1rem;
-            background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(10px);
-            color: rgba(255, 255, 255, 0.6);
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+            pointer-events: auto;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
             font-size: 0.9rem;
-            z-index: 1000;
-            font-family: monospace;
-            border-top: 1px solid #ff3366;
+            transition: color 0.3s ease;
         }
 
-        /* Animaciones adicionales */
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
+        .social-link:hover {
+            color: #646cff;
         }
-
-        .project-card {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .project-card:nth-child(2) { animation-delay: 0.5s; }
-        .project-card:nth-child(3) { animation-delay: 1s; }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .navbar {
+            .nav {
+                padding: 1.5rem;
                 flex-direction: column;
                 gap: 1rem;
-                top: 10px;
-                left: 10px;
-                right: 10px;
-                border-radius: 20px;
             }
             
             .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
+                gap: 1.5rem;
             }
             
-            .section-content {
-                padding: 1.5rem;
-                margin: 1rem;
+            .main-content {
+                padding: 0 1.5rem;
             }
             
             .section-title {
-                font-size: 2rem;
-            }
-            
-            .section-subtitle {
-                font-size: 1.2rem;
+                font-size: 2.5rem;
             }
             
             .projects-grid {
                 grid-template-columns: 1fr;
+                gap: 1rem;
             }
-        }
-
-        /* Efecto de partículas de graffiti */
-        .graffiti-particle {
-            position: fixed;
-            pointer-events: none;
-            z-index: 999;
-            animation: explode 1s ease-out forwards;
-        }
-
-        @keyframes explode {
-            0% {
-                opacity: 1;
-                transform: scale(1);
+            
+            .form-group {
+                grid-template-columns: 1fr;
             }
-            100% {
-                opacity: 0;
-                transform: scale(0);
+            
+            .footer {
+                padding: 1.5rem;
             }
         }
     </style>
 </head>
 <body>
-    <div id="root"></div>
-
-    <!-- Splash Screen -->
-    <div class="splash-screen" id="splashScreen">
-        <div class="splash-text">URBAN MASTER</div>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">Cargando experiencia 3D</div>
+        </div>
     </div>
+
+    <div id="root"></div>
 
     <script src="https://unpkg.com/react@18.2.0/umd/react.development.js"></script>
     <script src="https://unpkg.com/react-dom@18.2.0/umd/react-dom.development.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     
     <script>
-        function loadOrbitControls() {
-            return new Promise((resolve) => {
-                const script = document.createElement('script');
-                script.src = 'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js';
-                script.onload = resolve;
-                document.head.appendChild(script);
-            });
-        }
-
-        (async function() {
-            await loadOrbitControls();
-            
+        // Esperar a que Three.js esté listo
+        window.addEventListener('load', () => {
             const { useState, useEffect, useRef } = React;
 
+            // Componente principal
             const Portfolio = () => {
                 const [activeSection, setActiveSection] = useState('home');
-                const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+                const [isLoading, setIsLoading] = useState(true);
                 const mountRef = useRef(null);
                 const sceneRef = useRef(null);
                 const cameraRef = useRef(null);
                 const rendererRef = useRef(null);
                 const particlesRef = useRef(null);
-                const controlsRef = useRef(null);
-                const sprayRef = useRef(null);
+                const sphereRef = useRef(null);
 
-                // Efecto de cursor personalizado
-                useEffect(() => {
-                    const cursor = document.createElement('div');
-                    cursor.className = 'custom-cursor';
-                    document.body.appendChild(cursor);
-
-                    const moveCursor = (e) => {
-                        cursor.style.left = e.clientX + 'px';
-                        cursor.style.top = e.clientY + 'px';
-                        setMousePos({ x: e.clientX, y: e.clientY });
-                    };
-
-                    window.addEventListener('mousemove', moveCursor);
-                    return () => {
-                        window.removeEventListener('mousemove', moveCursor);
-                        cursor.remove();
-                    };
-                }, []);
-
-                // Efecto de partículas al hacer clic
-                const createGraffitiParticle = (e) => {
-                    const colors = ['#ff3366', '#ff66cc', '#ff9966', '#ffcc00', '#00ff00'];
-                    for (let i = 0; i < 20; i++) {
-                        const particle = document.createElement('div');
-                        particle.className = 'graffiti-particle';
-                        particle.style.left = e.clientX + 'px';
-                        particle.style.top = e.clientY + 'px';
-                        particle.style.position = 'fixed';
-                        particle.style.width = Math.random() * 10 + 5 + 'px';
-                        particle.style.height = particle.style.width;
-                        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                        particle.style.borderRadius = '50%';
-                        particle.style.transform = `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`;
-                        document.body.appendChild(particle);
-                        setTimeout(() => particle.remove(), 1000);
-                    }
-                };
-
-                // Inicializar Three.js con tema graffiti
+                // Inicializar Three.js
                 useEffect(() => {
                     if (!mountRef.current) return;
 
+                    // Escena
                     const scene = new THREE.Scene();
-                    scene.background = new THREE.Color(0x000000);
-                    scene.fog = new THREE.FogExp2(0x000000, 0.005);
+                    scene.background = new THREE.Color(0x0a0a0a);
+                    scene.fog = new THREE.FogExp2(0x0a0a0a, 0.008);
                     sceneRef.current = scene;
 
-                    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-                    camera.position.set(0, 2, 10);
+                    // Cámara
+                    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+                    camera.position.set(0, 1, 12);
                     cameraRef.current = camera;
 
+                    // Renderer
                     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
                     renderer.setSize(window.innerWidth, window.innerHeight);
                     renderer.setPixelRatio(window.devicePixelRatio);
+                    renderer.setClearColor(0x0a0a0a, 1);
                     mountRef.current.appendChild(renderer.domElement);
                     rendererRef.current = renderer;
 
-                    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-                    controls.enableDamping = true;
-                    controls.dampingFactor = 0.05;
-                    controls.autoRotate = true;
-                    controls.autoRotateSpeed = 0.8;
-                    controls.enableZoom = true;
-                    controls.enablePan = false;
-                    controlsRef.current = controls;
-
-                    // Sistema de partículas estilo graffiti
-                    const particleCount = 3000;
+                    // Partículas flotantes
+                    const particleCount = 1500;
                     const particlesGeometry = new THREE.BufferGeometry();
                     const positions = new Float32Array(particleCount * 3);
-                    const colors = new Float32Array(particleCount * 3);
-
+                    
                     for (let i = 0; i < particleCount; i++) {
-                        positions[i*3] = (Math.random() - 0.5) * 200;
-                        positions[i*3+1] = (Math.random() - 0.5) * 100;
-                        positions[i*3+2] = (Math.random() - 0.5) * 80;
-                        
-                        const color = new THREE.Color().setHSL(0.05 + Math.random() * 0.2, 1, 0.5);
-                        colors[i*3] = color.r;
-                        colors[i*3+1] = color.g;
-                        colors[i*3+2] = color.b;
+                        positions[i*3] = (Math.random() - 0.5) * 50;
+                        positions[i*3+1] = (Math.random() - 0.5) * 30;
+                        positions[i*3+2] = (Math.random() - 0.5) * 30 - 15;
                     }
-
+                    
                     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-                    particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-                    const particlesMaterial = new THREE.PointsMaterial({ size: 0.15, vertexColors: true, blending: THREE.AdditiveBlending });
-                    const particleSystem = new THREE.Points(particlesGeometry, particlesMaterial);
-                    scene.add(particleSystem);
-                    particlesRef.current = particleSystem;
-
-                    // Objeto central estilo graffiti
-                    const torusKnotGeo = new THREE.TorusKnotGeometry(1.2, 0.3, 128, 16, 3, 4);
-                    const material = new THREE.MeshStandardMaterial({
-                        color: 0xff3366,
-                        metalness: 0.8,
-                        roughness: 0.2,
-                        emissive: 0xff3366,
-                        emissiveIntensity: 0.3
+                    
+                    const particlesMaterial = new THREE.PointsMaterial({
+                        color: 0x646cff,
+                        size: 0.05,
+                        transparent: true,
+                        opacity: 0.5,
+                        blending: THREE.AdditiveBlending
                     });
-                    const torusKnot = new THREE.Mesh(torusKnotGeo, material);
-                    scene.add(torusKnot);
-
-                    // Anillos decorativos
-                    const ringGeo = new THREE.TorusGeometry(1.8, 0.08, 64, 200);
-                    const ringMat = new THREE.MeshStandardMaterial({ color: 0xff66cc, emissive: 0xff66cc, emissiveIntensity: 0.5 });
-                    const ring1 = new THREE.Mesh(ringGeo, ringMat);
-                    const ring2 = new THREE.Mesh(ringGeo, ringMat);
-                    const ring3 = new THREE.Mesh(ringGeo, ringMat);
                     
-                    ring1.rotation.x = Math.PI / 2;
+                    const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+                    scene.add(particles);
+                    particlesRef.current = particles;
+
+                    // Esfera central con wireframe
+                    const sphereGeometry = new THREE.SphereGeometry(1.8, 64, 64);
+                    const sphereMaterial = new THREE.MeshStandardMaterial({
+                        color: 0x646cff,
+                        wireframe: true,
+                        transparent: true,
+                        opacity: 0.3,
+                        emissive: 0x646cff,
+                        emissiveIntensity: 0.2
+                    });
+                    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+                    scene.add(sphere);
+                    sphereRef.current = sphere;
+
+                    // Anillos alrededor
+                    const ringGeometry = new THREE.TorusGeometry(2.2, 0.03, 64, 300);
+                    const ringMaterial = new THREE.MeshStandardMaterial({ color: 0x8b5cf6, emissive: 0x8b5cf6, emissiveIntensity: 0.5 });
+                    const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+                    ring.rotation.x = Math.PI / 2;
+                    scene.add(ring);
+
+                    const ring2Geometry = new THREE.TorusGeometry(2.5, 0.02, 64, 300);
+                    const ring2Material = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x06b6d4, emissiveIntensity: 0.3 });
+                    const ring2 = new THREE.Mesh(ring2Geometry, ring2Material);
                     ring2.rotation.z = Math.PI / 2;
-                    ring3.rotation.y = Math.PI / 2;
-                    
-                    scene.add(ring1);
                     scene.add(ring2);
-                    scene.add(ring3);
 
-                    // Luces dramáticas
-                    const ambientLight = new THREE.AmbientLight(0x222222);
+                    // Luces
+                    const ambientLight = new THREE.AmbientLight(0x404040);
                     scene.add(ambientLight);
                     
-                    const pointLight1 = new THREE.PointLight(0xff3366, 1);
-                    pointLight1.position.set(2, 3, 4);
-                    scene.add(pointLight1);
+                    const mainLight = new THREE.DirectionalLight(0xffffff, 1);
+                    mainLight.position.set(2, 3, 4);
+                    scene.add(mainLight);
                     
-                    const pointLight2 = new THREE.PointLight(0x66ff33, 0.5);
-                    pointLight2.position.set(-2, 1, 3);
-                    scene.add(pointLight2);
+                    const fillLight = new THREE.PointLight(0x646cff, 0.5);
+                    fillLight.position.set(-2, 1, 3);
+                    scene.add(fillLight);
                     
-                    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
-                    directionalLight.position.set(1, 2, 1);
-                    scene.add(directionalLight);
+                    const backLight = new THREE.PointLight(0x8b5cf6, 0.3);
+                    backLight.position.set(0, 2, -5);
+                    scene.add(backLight);
 
+                    // Animación
                     let time = 0;
                     const animate = () => {
                         requestAnimationFrame(animate);
-                        time += 0.01;
+                        time += 0.005;
                         
-                        torusKnot.rotation.x = time * 0.3;
-                        torusKnot.rotation.y = time * 0.5;
+                        if (sphereRef.current) {
+                            sphereRef.current.rotation.x = time * 0.3;
+                            sphereRef.current.rotation.y = time * 0.5;
+                        }
                         
-                        ring1.rotation.z = time * 0.2;
+                        ring.rotation.z = time * 0.2;
+                        ring.rotation.x = Math.sin(time * 0.5) * 0.2;
                         ring2.rotation.x = time * 0.3;
-                        ring3.rotation.y = time * 0.4;
+                        ring2.rotation.y = time * 0.2;
                         
                         if (particlesRef.current) {
                             particlesRef.current.rotation.y = time * 0.1;
-                            particlesRef.current.rotation.x = Math.sin(time * 0.2) * 0.2;
+                            particlesRef.current.rotation.x = Math.sin(time * 0.2) * 0.1;
                         }
                         
-                        controls.update();
                         renderer.render(scene, camera);
                     };
                     
                     animate();
 
+                    // Responsive
                     const handleResize = () => {
                         camera.aspect = window.innerWidth / window.innerHeight;
                         camera.updateProjectionMatrix();
@@ -742,130 +505,124 @@
                     
                     window.addEventListener('resize', handleResize);
                     
+                    // Ocultar loader después de 1 segundo
+                    setTimeout(() => {
+                        setIsLoading(false);
+                        const loader = document.getElementById('loader');
+                        if (loader) {
+                            loader.style.opacity = '0';
+                            setTimeout(() => loader.remove(), 1000);
+                        }
+                    }, 1500);
+                    
                     return () => {
                         window.removeEventListener('resize', handleResize);
                         if (mountRef.current && renderer.domElement) {
                             mountRef.current.removeChild(renderer.domElement);
                         }
-                        controls.dispose();
                     };
                 }, []);
 
                 const sections = {
                     home: {
-                        title: "URBAN MASTER",
-                        subtitle: "GRAFFITI 3D ARTIST",
-                        content: "Transformando el arte urbano en experiencias digitales inmersivas. Especialista en visualizaciones 3D y animaciones de vanguardia."
+                        title: "Creando experiencias\ndigitales únicas",
+                        subtitle: "Desarrollador creativo especializado en visualizaciones 3D y aplicaciones web interactivas",
+                        content: "Transformo ideas en realidades digitales utilizando las últimas tecnologías para crear experiencias memorables."
                     },
                     about: {
-                        title: "STREET CODE",
-                        subtitle: "ARTISTA DIGITAL URBANO",
-                        content: "Apasionado por la fusión entre el arte callejero y la tecnología. Con más de 5 años de experiencia creando experiencias visuales únicas que rompen los límites de la creatividad."
+                        title: "Sobre mí",
+                        subtitle: "Apasionado por la tecnología y el diseño",
+                        content: "Con más de 5 años de experiencia en desarrollo web, me especializo en crear aplicaciones que combinan funcionalidad con una estética visual impactante. Mi enfoque se centra en la innovación constante y la atención al detalle."
                     },
                     projects: {
-                        title: "GRAFFITI WORKS",
-                        subtitle: "PROYECTOS DESTACADOS",
-                        content: "Explora mi colección de obras digitales que combinan el estilo urbano con la última tecnología en 3D."
+                        title: "Proyectos destacados",
+                        subtitle: "Trabajos que demuestran mi pasión por la excelencia",
+                        content: "Una selección de mis mejores proyectos donde la creatividad y la tecnología se unen."
                     },
                     contact: {
-                        title: "STREET CONNECTION",
-                        subtitle: "HABLEMOS DE ARTE",
-                        content: "¿Listo para crear algo único? Contáctame y hagamos magia visual juntos."
+                        title: "Hablemos",
+                        subtitle: "¿Listo para crear algo increíble?",
+                        content: "Estoy siempre abierto a nuevas oportunidades y colaboraciones interesantes."
                     }
                 };
 
-                return React.createElement('div', { className: "portfolio-container", onClick: createGraffitiParticle },
-                    React.createElement('canvas', { ref: mountRef, className: "three-canvas" }),
+                return React.createElement('div', { className: "portfolio" },
+                    React.createElement('canvas', { ref: mountRef }),
                     
-                    React.createElement('nav', { className: "navbar" },
-                        React.createElement('div', { className: "nav-logo" },
-                            React.createElement('span', { className: "logo-text" }, "URBAN 3D")
-                        ),
-                        React.createElement('div', { className: "nav-links" },
-                            Object.keys(sections).map((section) =>
-                                React.createElement('button', {
-                                    key: section,
-                                    className: `nav-link ${activeSection === section ? 'active' : ''}`,
-                                    onClick: () => {
-                                        setActiveSection(section);
-                                        for(let i = 0; i < 10; i++) createGraffitiParticle({ clientX: window.innerWidth/2, clientY: window.innerHeight/2 });
-                                    }
-                                }, section === 'home' ? 'INICIO' : section === 'about' ? 'STREET' : section === 'projects' ? 'WORKS' : 'CONTACT')
+                    React.createElement('div', { className: "ui-overlay" },
+                        React.createElement('nav', { className: "nav" },
+                            React.createElement('div', { className: "logo" }, "NEXUS STUDIO"),
+                            React.createElement('div', { className: "nav-links" },
+                                Object.keys(sections).map(section => 
+                                    React.createElement('a', {
+                                        key: section,
+                                        className: `nav-link ${activeSection === section ? 'active' : ''}`,
+                                        onClick: () => setActiveSection(section)
+                                    }, section.charAt(0).toUpperCase() + section.slice(1))
+                                )
                             )
-                        )
-                    ),
-                    
-                    React.createElement('div', { className: "content-wrapper" },
-                        Object.entries(sections).map(([key, section]) =>
-                            React.createElement('div', {
-                                key: key,
-                                className: `section ${activeSection === key ? 'active' : ''}`
-                            },
-                                React.createElement('div', { className: "section-content" },
+                        ),
+                        
+                        React.createElement('div', { className: "main-content" },
+                            Object.entries(sections).map(([key, section]) =>
+                                React.createElement('div', {
+                                    key: key,
+                                    className: `section ${activeSection === key ? 'active' : ''}`
+                                },
                                     React.createElement('h1', { className: "section-title" }, section.title),
-                                    React.createElement('h2', { className: "section-subtitle" }, section.subtitle),
+                                    React.createElement('p', { className: "section-subtitle" }, section.subtitle),
                                     React.createElement('p', { className: "section-text" }, section.content),
                                     
                                     key === 'projects' && React.createElement('div', { className: "projects-grid" },
-                                        React.createElement('div', { className: "project-card", onClick: () => alert('🎨 Proyecto: 3D Graffiti Master') },
-                                            React.createElement('h3', null, "3D GRAFFITI MASTER"),
-                                            React.createElement('p', null, "Experiencia inmersiva de graffiti en realidad aumentada"),
-                                            React.createElement('div', { className: "project-tags" },
-                                                React.createElement('span', { className: "tag" }, "#Three.js"),
-                                                React.createElement('span', { className: "tag" }, "#WebGL"),
-                                                React.createElement('span', { className: "tag" }, "#AR")
-                                            )
+                                        React.createElement('div', { className: "project-card", onClick: () => alert('Proyecto: E-commerce 3D') },
+                                            React.createElement('div', { className: "project-icon" }, "🎨"),
+                                            React.createElement('h3', null, "E-commerce 3D"),
+                                            React.createElement('p', null, "Plataforma de compras con visualización de productos en 3D")
                                         ),
-                                        React.createElement('div', { className: "project-card", onClick: () => alert('🎨 Proyecto: Urban Motion') },
-                                            React.createElement('h3', null, "URBAN MOTION"),
-                                            React.createElement('p', null, "Animaciones dinámicas inspiradas en el movimiento urbano"),
-                                            React.createElement('div', { className: "project-tags" },
-                                                React.createElement('span', { className: "tag" }, "#React"),
-                                                React.createElement('span', { className: "tag" }, "#GSAP"),
-                                                React.createElement('span', { className: "tag" }, "#Motion")
-                                            )
+                                        React.createElement('div', { className: "project-card", onClick: () => alert('Proyecto: Dashboard Analytics') },
+                                            React.createElement('div', { className: "project-icon" }, "📊"),
+                                            React.createElement('h3', null, "Dashboard Analytics"),
+                                            React.createElement('p', null, "Panel de control interactivo con visualizaciones de datos")
                                         ),
-                                        React.createElement('div', { className: "project-card", onClick: () => alert('🎨 Proyecto: Street Art Gallery') },
-                                            React.createElement('h3', null, "STREET ART GALLERY"),
-                                            React.createElement('p', null, "Galería virtual de arte urbano en 3D"),
-                                            React.createElement('div', { className: "project-tags" },
-                                                React.createElement('span', { className: "tag" }, "#WebXR"),
-                                                React.createElement('span', { className: "tag" }, "#Metaverse"),
-                                                React.createElement('span', { className: "tag" }, "#NFT")
-                                            )
+                                        React.createElement('div', { className: "project-card", onClick: () => alert('Proyecto: Portfolio 3D') },
+                                            React.createElement('div', { className: "project-icon" }, "✨"),
+                                            React.createElement('h3', null, "Portfolio 3D"),
+                                            React.createElement('p', null, "Experiencia inmersiva con Three.js y animaciones avanzadas")
                                         )
                                     ),
                                     
                                     key === 'contact' && React.createElement('div', { className: "contact-form" },
-                                        React.createElement('input', { type: "text", placeholder: "🎨 NOMBRE", className: "form-input" }),
-                                        React.createElement('input', { type: "email", placeholder: "📧 EMAIL", className: "form-input" }),
-                                        React.createElement('textarea', { placeholder: "✍️ MENSAJE GRAFFITI", className: "form-textarea", rows: 4 }),
+                                        React.createElement('div', { className: "form-group" },
+                                            React.createElement('input', { type: "text", placeholder: "Nombre" }),
+                                            React.createElement('input', { type: "email", placeholder: "Email" })
+                                        ),
+                                        React.createElement('input', { type: "text", placeholder: "Asunto" }),
+                                        React.createElement('textarea', { placeholder: "Mensaje" }),
                                         React.createElement('button', { 
-                                            className: "submit-btn", 
-                                            onClick: () => {
-                                                alert('🔥 ¡Mensaje lanzado! Te contactaré en las calles digitales 🔥');
-                                                for(let i = 0; i < 30; i++) createGraffitiParticle({ clientX: window.innerWidth/2, clientY: window.innerHeight/2 });
-                                            }
-                                        }, "LANZAR ARTE 🎨")
+                                            className: "btn-primary",
+                                            onClick: () => alert('¡Mensaje enviado! Te contactaré pronto.')
+                                        }, "Enviar mensaje →")
                                     )
                                 )
                             )
+                        ),
+                        
+                        React.createElement('footer', { className: "footer" },
+                            React.createElement('div', null, "© 2024 Nexus Studio. Todos los derechos reservados."),
+                            React.createElement('div', { className: "social-links" },
+                                React.createElement('a', { href: "#", className: "social-link" }, "GitHub"),
+                                React.createElement('a', { href: "#", className: "social-link" }, "LinkedIn"),
+                                React.createElement('a', { href: "#", className: "social-link" }, "Twitter")
+                            )
                         )
-                    ),
-                    
-                    React.createElement('footer', { className: "footer" },
-                        React.createElement('p', null, "© 2024 URBAN MASTER | GRAFFITI 3D STUDIO | SIGUE EL ARTE EN LAS CALLES DIGITALES 🎨🔥")
                     )
                 );
             };
 
-            setTimeout(() => {
-                const root = ReactDOM.createRoot(document.getElementById('root'));
-                root.render(React.createElement(React.StrictMode, null, React.createElement(Portfolio, null)));
-                const splash = document.getElementById('splashScreen');
-                if(splash) setTimeout(() => splash.remove(), 2000);
-            }, 500);
-        })();
+            // Renderizar
+            const root = ReactDOM.createRoot(document.getElementById('root'));
+            root.render(React.createElement(React.StrictMode, null, React.createElement(Portfolio, null)));
+        });
     </script>
 </body>
 </html>
